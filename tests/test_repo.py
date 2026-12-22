@@ -309,7 +309,7 @@ class RepoValidationTests(unittest.TestCase):
     def render_powershell_smoke_script(self, remote_dir: Path) -> str:
         bootstrap_copy = str((remote_dir / "bootstrap" / "bootstrap.ps1")).replace("'", "''")
         rendered = self.powershell_bootstrap.replace(
-            "Invoke-WebRequest -UseBasicParsing -Uri https://raw.githubusercontent.com/yzhao062/anywhere-agents/main/bootstrap/bootstrap.ps1 -OutFile .agent-config/bootstrap.ps1",
+            "Invoke-WebRequest -UseBasicParsing -Uri https://raw.githubusercontent.com/jetou/anywhere-agents/main/bootstrap/bootstrap.ps1 -OutFile .agent-config/bootstrap.ps1",
             f"Copy-Item -LiteralPath '{bootstrap_copy}' -Destination .agent-config/bootstrap.ps1",
         )
         # The substitution keys on the exact download line. If the block's URL
@@ -323,7 +323,7 @@ class RepoValidationTests(unittest.TestCase):
     def render_bash_smoke_script(self, remote_dir: Path) -> str:
         bootstrap_copy = shlex.quote((remote_dir / "bootstrap" / "bootstrap.sh").as_posix())
         rendered = self.bash_bootstrap.replace(
-            "curl -sfL https://raw.githubusercontent.com/yzhao062/anywhere-agents/main/bootstrap/bootstrap.sh -o .agent-config/bootstrap.sh",
+            "curl -sfL https://raw.githubusercontent.com/jetou/anywhere-agents/main/bootstrap/bootstrap.sh -o .agent-config/bootstrap.sh",
             f"cp {bootstrap_copy} .agent-config/bootstrap.sh",
         )
         self.assertNotIn("curl ", rendered)
@@ -371,11 +371,11 @@ class RepoValidationTests(unittest.TestCase):
         required_fragments = [
             "PowerShell (Windows):",
             "```powershell",
-            "Invoke-WebRequest -UseBasicParsing -Uri https://raw.githubusercontent.com/yzhao062/anywhere-agents/main/bootstrap/bootstrap.ps1 -OutFile .agent-config/bootstrap.ps1",
+            "Invoke-WebRequest -UseBasicParsing -Uri https://raw.githubusercontent.com/jetou/anywhere-agents/main/bootstrap/bootstrap.ps1 -OutFile .agent-config/bootstrap.ps1",
             "& .\\.agent-config\\bootstrap.ps1",
             "Bash (macOS/Linux):",
             "```bash",
-            "curl -sfL https://raw.githubusercontent.com/yzhao062/anywhere-agents/main/bootstrap/bootstrap.sh -o .agent-config/bootstrap.sh",
+            "curl -sfL https://raw.githubusercontent.com/jetou/anywhere-agents/main/bootstrap/bootstrap.sh -o .agent-config/bootstrap.sh",
             "bash .agent-config/bootstrap.sh",
         ]
         for fragment in required_fragments:

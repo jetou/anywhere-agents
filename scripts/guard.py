@@ -297,7 +297,7 @@ BANNED_WORDS = frozenset([
     "scrutinize", "vast", "versatile", "paramount", "foster", "necessitates",
     "provenance", "multifaceted", "nuance", "obliterate", "articulate",
     "acquire", "underpin", "underscore", "harmonize", "garner",
-    "undermine", "gauge", "facet", "bolster", "groundbreaking",
+    "undermine", "facet", "bolster", "groundbreaking",
     "game-changing", "reimagine", "turnkey", "intricate", "trailblazing",
     "unprecedented",
 ])
@@ -533,7 +533,6 @@ _BANNED_WORD_REROUTES = {
     "harmonize": "align, reconcile",
     "garner": "gather, get",
     "undermine": "weaken, damage",
-    "gauge": "measure, assess",
     "facet": "aspect, side, part",
     "bolster": "strengthen, support",
     "groundbreaking": "novel, new",

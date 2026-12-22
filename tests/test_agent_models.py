@@ -569,11 +569,9 @@ class RealRegistryTests(unittest.TestCase):
                 if family == "agy":
                     self.assertTrue(row["slug"].endswith("-" + row["effort"]), (family, role))
 
-    def test_real_registry_lists_a_claude_advisor_and_no_effort_for_it(self) -> None:
+    def test_real_registry_lists_no_claude_advisor(self) -> None:
         data = agent_models.load(REAL_REGISTRY)
-        row = agent_models.resolve("claude", "advisor", data)
-        self.assertTrue(row["model"])
-        self.assertNotIn("effort", row)
+        self.assertIsNone(agent_models.advisor_model(data))
 
     def test_user_settings_mirror_the_real_registry(self) -> None:
         """`render --check` on the real files: user/settings.json must equal the render."""

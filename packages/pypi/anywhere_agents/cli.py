@@ -39,7 +39,7 @@ from anywhere_agents.packs import residue as _residue
 
 from . import __version__
 
-REPO = "yzhao062/anywhere-agents"
+REPO = "jetou/anywhere-agents"
 BRANCH = "main"
 
 # ----- shared helpers -----

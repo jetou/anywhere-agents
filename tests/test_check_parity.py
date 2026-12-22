@@ -67,7 +67,7 @@ class SharedBaselineTests(unittest.TestCase):
 
     def test_shared_file_names_the_public_upstream(self) -> None:
         text = AA_AGENTS.read_text(encoding="utf-8")
-        self.assertIn("raw.githubusercontent.com/yzhao062/anywhere-agents/main/bootstrap/", text)
+        self.assertIn("raw.githubusercontent.com/jetou/anywhere-agents/main/bootstrap/", text)
         self.assertNotIn("raw.githubusercontent.com/yzhao062/agent-config/", text)
 
 

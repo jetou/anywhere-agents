@@ -34,11 +34,7 @@
         "effort": "high"
       }
     },
-    "advisor": {
-      "claude": {
-        "model": "fable"
-      }
-    },
+    "advisor": {},
     "worker": {
       "claude": {
         "model": "sonnet"
