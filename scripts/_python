@@ -85,9 +85,10 @@ fi
 
 # 3. PATH lookup, skipping Windows Store shim. type -a -p enumerates ALL
 #    candidates of a name on PATH so that a shim hit at position 1 does not
-#    skip a real interpreter at position 2+.
+#    skip a real interpreter at position 2+. The list is read on fd 3: a hook
+#    gets its tool call on stdin, which the interpreter must inherit.
 for cmd in python3 python; do
-  while IFS= read -r candidate; do
+  while IFS= read -r candidate <&3; do
     [ -n "$candidate" ] || continue
     resolved="$candidate"
     if command -v readlink >/dev/null 2>&1; then
@@ -97,8 +98,8 @@ for cmd in python3 python; do
     case "$resolved" in
       *WindowsApps*|*windowsapps*) continue ;;
     esac
-    exec "$candidate" "$@"
-  done < <(type -a -p "$cmd" 2>/dev/null || true)
+    exec "$candidate" "$@" 3<&-
+  done 3< <(type -a -p "$cmd" 2>/dev/null || true)
 done
 
 # 4. Last resort. On non-Windows machines this is the normal path; on Windows
